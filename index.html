@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tips for You</title>
+</head>
+<body>
+
+<h2>Daily Tips</h2>
+<div id="tipBox">Press a button to get tips!</div>
+
+<button id="showAllTipsBtn">Show All Tips</button>
+<button id="startTipsBtn">Start Tips Every 3 Seconds</button>
+
+<script>
+  function* tipGenerator() {
+    const tips = [
+      "Drink enough water.",
+      "Take short breaks when working.",
+      "Exercise regularly.",
+      "Get enough sleep.",
+      "Eat healthy food.",
+      "Stay organized.",
+      "Practice deep breathing.",
+      "Limit screen time.",
+      "Set small goals.",
+      "Stay positive!"
+    ];
+    let i = 0;
+    while (true) {
+      yield tips[i % tips.length];
+      i++;
+    }
+  }
+
+  const gen = tipGenerator();
+  const tipBox = document.getElementById('tipBox');
+  let intervalId;
+
+  document.getElementById('showAllTipsBtn').addEventListener('click', () => {
+    let allTips = "";
+    for (let i = 0; i < 10; i++) {
+      allTips += `<p>${gen.next().value}</p>`;
+    }
+    tipBox.innerHTML = allTips;
+  });
+
+  document.getElementById('startTipsBtn').addEventListener('click', () => {
+    if (intervalId) {
+      clearInterval(intervalId);
+      intervalId = null;
+      tipBox.innerHTML = "Stopped showing tips.";
+      return;
+    }
+
+    tipBox.innerHTML = "Starting tips...";
+    intervalId = setInterval(() => {
+      tipBox.innerHTML = gen.next().value;
+    }, 3000);
+  });
+</script>
+
+</body>
+</html>
